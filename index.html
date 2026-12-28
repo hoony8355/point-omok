@@ -742,7 +742,7 @@ function shareText(res){
   if(run){
     l+='🏆 '+run.wins+'연승 · '+run.score+'점 (최고 상대 '+LV_NAMES[run.top]+')\n'+run.res.map(function(r){return r==='W'?'🟩':r==='D'?'🟨':'🟥'}).join('')+'\n';
   }else l+='🎯 연습 대국 vs '+LV_NAMES[gameLv]+' AI: '+(res===1?'승리':res===0?'무승부':'패배')+' ('+lastRec.round+'라운드)\n';
-  return l+crop()+BASE;
+  return l+(G.log.length?crop():'')+BASE;
 }
 function betTable(){
   var h='<table class="dt"><tr><th>R</th><th>선택</th><th>점</th><th>내 배팅</th><th>AI 배팅</th><th>주인</th></tr>';
